@@ -19,10 +19,17 @@ class Monitoramento
     }
 
     // Método para obter bolos
-    public function getBolo()
-    {
-        $sql = "SELECT * FROM monitoramento";
+    public function getBolo($id = null){
+
+        if($id){
+        $sql = 'SELECT * FROM monitoramento git WHERE id = :id';
         $stmt = $this->conn->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        
+        } else {
+            $sql =  'SELECT * FROM monitoramento';
+            $stmt = $this->conn->prepare($sql);
+        }
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

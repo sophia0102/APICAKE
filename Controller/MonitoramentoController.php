@@ -10,8 +10,10 @@ class MonitoramentoController
     // Função para pegar todos os bolos
     public function getBolo()
     {
+        $id = isset($_GET['id']) ? intval($_GET['id']) : null;
+
         $bolo = new Monitoramento();
-        $bolos = $bolo->getBolo();
+        $bolos = $bolo->getBolo($id);
 
         if ($bolos) {
             // Envia a resposta JSON
