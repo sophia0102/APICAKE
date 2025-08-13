@@ -1,0 +1,19 @@
+{
+    "name": "joyce/minhaapi",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Joyce\\Minhaapi\\": "MINHAAPI/",
+            "Controller\\": "Controller/",
+            "Model\\": "Model/"
+        }
+    },
+    "authors": [
+        {
+            "name": "sophia0102",
+            "email": "sophiadacy2@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}
